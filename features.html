@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>维护内容 - 系统维护中</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style type="text/css">
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+                color: #e0f7e9;
+                min-height: 100vh;
+                position: relative;
+                overflow-x: hidden;
+            }
+
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: 
+                    linear-gradient(rgba(0, 180, 255, 0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(0, 180, 255, 0.03) 1px, transparent 1px);
+                background-size: 50px 50px;
+                z-index: -1;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                background: rgba(15, 32, 39, 0.95);
+                backdrop-filter: blur(10px);
+                border-bottom: 1px solid rgba(0, 180, 255, 0.3);
+                z-index: 1000;
+                padding: 15px 0;
+                box-shadow: 0 4px 20px rgba(0, 180, 255, 0.1);
+            }
+
+            .nav-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 24px;
+                font-weight: bold;
+                color: #00b4ff;
+                text-decoration: none;
+                text-shadow: 0 0 10px rgba(0, 180, 255, 0.5);
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 30px;
+            }
+
+            .nav-links a {
+                color: #e0f7e9;
+                text-decoration: none;
+                font-size: 16px;
+                padding: 8px 16px;
+                border-radius: 5px;
+                transition: all 0.3s ease;
+                position: relative;
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: #00b4ff;
+                background: rgba(0, 180, 255, 0.1);
+            }
+
+            .nav-links a::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                width: 0;
+                height: 2px;
+                background: #00b4ff;
+                transition: all 0.3s ease;
+                transform: translateX(-50%);
+            }
+
+            .nav-links a:hover::after,
+            .nav-links a.active::after {
+                width: 80%;
+            }
+
+            .section {
+                padding: 100px 20px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            #features {
+                padding-top: 150px;
+            }
+
+            .section-title {
+                font-size: 36px;
+                font-weight: bold;
+                text-align: center;
+                margin-bottom: 50px;
+                color: #00b4ff;
+                position: relative;
+            }
+
+            .section-title::after {
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100px;
+                height: 3px;
+                background: linear-gradient(90deg, transparent, #00b4ff, transparent);
+            }
+
+            .section-description {
+                text-align: center;
+                font-size: 18px;
+                color: #a0d4c0;
+                margin-bottom: 60px;
+                line-height: 1.8;
+            }
+
+            .features-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 30px;
+                margin-top: 50px;
+            }
+
+            .feature-card {
+                background: rgba(0, 180, 255, 0.05);
+                border: 1px solid rgba(0, 180, 255, 0.2);
+                border-radius: 15px;
+                padding: 30px;
+                transition: all 0.3s ease;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .feature-card::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: -100%;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(90deg, transparent, rgba(0, 180, 255, 0.1), transparent);
+                transition: left 0.5s ease;
+            }
+
+            .feature-card:hover::before {
+                left: 100%;
+            }
+
+            .feature-card:hover {
+                border-color: #00b4ff;
+                box-shadow: 0 0 30px rgba(0, 180, 255, 0.2);
+                transform: translateY(-5px);
+            }
+
+            .feature-icon {
+                font-size: 50px;
+                margin-bottom: 20px;
+                color: #00b4ff;
+            }
+
+            .feature-title {
+                font-size: 22px;
+                font-weight: bold;
+                margin-bottom: 15px;
+                color: #e0f7e9;
+            }
+
+            .feature-description {
+                color: #a0d4c0;
+                line-height: 1.6;
+            }
+
+            .back-home-btn {
+                display: inline-block;
+                position: fixed;
+                bottom: 30px;
+                left: 30px;
+                background: rgba(0, 180, 255, 0.2);
+                border: 2px solid #00b4ff;
+                color: #00b4ff;
+                padding: 12px 25px;
+                border-radius: 25px;
+                text-decoration: none;
+                font-weight: bold;
+                transition: all 0.3s ease;
+                z-index: 100;
+                backdrop-filter: blur(10px);
+            }
+
+            .back-home-btn:hover {
+                background: rgba(0, 180, 255, 0.3);
+                box-shadow: 0 0 20px rgba(0, 180, 255, 0.4);
+                transform: scale(1.05);
+            }
+
+            footer {
+                background: rgba(15, 32, 39, 0.95);
+                border-top: 1px solid rgba(0, 180, 255, 0.3);
+                padding: 30px 0;
+                text-align: center;
+                margin-top: 50px;
+            }
+
+            .footer-content {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            .footer-text {
+                color: #a0d4c0;
+                font-size: 14px;
+            }
+
+            .footer-text a {
+                color: #00b4ff;
+                text-decoration: none;
+            }
+
+            .footer-text a:hover {
+                text-decoration: underline;
+            }
+
+            @media only screen and (max-width : 768px) {
+                .nav-container {
+                    flex-direction: column;
+                    gap: 20px;
+                }
+
+                .nav-links {
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 15px;
+                }
+
+                .section-title {
+                    font-size: 28px;
+                }
+
+                .features-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .feature-card {
+                    padding: 25px;
+                }
+
+                .back-home-btn {
+                    bottom: 20px;
+                    left: 20px;
+                    padding: 10px 20px;
+                    font-size: 14px;
+                }
+            }
+
+            @media only screen and (max-width : 480px) {
+                .section-title {
+                    font-size: 24px;
+                }
+
+                .section-description {
+                    font-size: 16px;
+                }
+
+                .nav-links a {
+                    font-size: 14px;
+                    padding: 6px 10px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <div class="nav-container">
+                <a href="index.html" class="logo">⚡ 系统维护</a>
+                <div class="nav-links">
+                    <a href="index.html">首页</a>
+                    <a href="features.html" class="active">维护内容</a>
+                    <a href="team.html">维护团队</a>
+                    <a href="progress.html">维护进度</a>
+                    <a href="contact.html">联系我们</a>
+                </div>
+            </div>
+        </nav>
+
+        <a href="index.html" class="back-home-btn">← 返回首页</a>
+
+        <section id="features" class="section">
+            <h2 class="section-title">维护内容</h2>
+            <p class="section-description">为了提供更稳定、更高效的服务，我们正在进行以下维护工作：</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3 class="feature-title">性能优化</h3>
+                    <p class="feature-description">
+                        对系统核心模块进行性能优化，提升响应速度和处理能力，
+                        让您的操作更加流畅快捷。
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3 class="feature-title">安全加固</h3>
+                    <p class="feature-description">
+                        加强系统安全防护，修复潜在的安全漏洞，
+                        确保您的数据和信息得到最高级别的保护。
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h3 class="feature-title">功能升级</h3>
+                    <p class="feature-description">
+                        新增多项实用功能，优化现有功能体验，
+                        为您提供更加智能化、便捷化的服务。
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🗄️</div>
+                    <h3 class="feature-title">数据库优化</h3>
+                    <p class="feature-description">
+                        对数据库进行全面优化，提升数据查询和处理效率，
+                        为您带来更快的数据访问体验。
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎨</div>
+                    <h3 class="feature-title">界面升级</h3>
+                    <p class="feature-description">
+                        优化用户界面设计，采用现代化的视觉风格，
+                        让您的使用体验更加舒适和愉悦。
+                    </p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3 class="feature-title">稳定性提升</h3>
+                    <p class="feature-description">
+                        全面提升系统稳定性，减少故障率，
+                        为您提供更加可靠、持续的服务。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-content">
+                <p class="footer-text">
+                    &copy; 2026 系统维护团队 | 我们致力于为您提供更好的服务
+                </p>
+                <p class="footer-text" style="margin-top: 10px;">
+                    如有紧急事项，请通过<a href="mailto:emergency@example.com">emergency@example.com</a>联系我们
+                </p>
+            </div>
+        </footer>
+
+        <script type="text/javascript">
+            // 滚动时导航栏效果
+            window.addEventListener('scroll', function() {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 100) {
+                    nav.style.background = 'rgba(15, 32, 39, 0.98)';
+                    nav.style.boxShadow = '0 4px 30px rgba(0, 180, 255, 0.2)';
+                } else {
+                    nav.style.background = 'rgba(15, 32, 39, 0.95)';
+                    nav.style.boxShadow = '0 4px 20px rgba(0, 180, 255, 0.1)';
+                }
+            });
+
+            // 添加滚动动画效果
+            window.addEventListener('load', function() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                }, observerOptions);
+                
+                // 为所有卡片元素添加动画
+                document.querySelectorAll('.feature-card').forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(card);
+                });
+            });
+        </script>
+    </body>
+</html>

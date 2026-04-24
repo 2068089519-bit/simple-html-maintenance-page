@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>联系我们 - 系统维护中</title>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <style type="text/css">
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                background: linear-gradient(135deg, #2e0a1a 0%, #4e1b2d 50%, #5f2a3a 100%);
+                color: #e0f7e9;
+                min-height: 100vh;
+                position: relative;
+                overflow-x: hidden;
+            }
+
+            body::before {
+                content: '';
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-image: 
+                    linear-gradient(rgba(255, 100, 180, 0.03) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 100, 180, 0.03) 1px, transparent 1px);
+                background-size: 50px 50px;
+                z-index: -1;
+            }
+
+            nav {
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                background: rgba(46, 10, 26, 0.95);
+                backdrop-filter: blur(10px);
+                border-bottom: 1px solid rgba(255, 100, 180, 0.3);
+                z-index: 1000;
+                padding: 15px 0;
+                box-shadow: 0 4px 20px rgba(255, 100, 180, 0.1);
+            }
+
+            .nav-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0 20px;
+            }
+
+            .logo {
+                font-size: 24px;
+                font-weight: bold;
+                color: #ff64b4;
+                text-decoration: none;
+                text-shadow: 0 0 10px rgba(255, 100, 180, 0.5);
+            }
+
+            .nav-links {
+                display: flex;
+                gap: 30px;
+            }
+
+            .nav-links a {
+                color: #e0f7e9;
+                text-decoration: none;
+                font-size: 16px;
+                padding: 8px 16px;
+                border-radius: 5px;
+                transition: all 0.3s ease;
+                position: relative;
+            }
+
+            .nav-links a:hover,
+            .nav-links a.active {
+                color: #ff64b4;
+                background: rgba(255, 100, 180, 0.1);
+            }
+
+            .nav-links a::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                width: 0;
+                height: 2px;
+                background: #ff64b4;
+                transition: all 0.3s ease;
+                transform: translateX(-50%);
+            }
+
+            .nav-links a:hover::after,
+            .nav-links a.active::after {
+                width: 80%;
+            }
+
+            .section {
+                padding: 100px 20px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            #contact {
+                padding-top: 150px;
+                background: rgba(0, 0, 0, 0.2);
+            }
+
+            .section-title {
+                font-size: 36px;
+                font-weight: bold;
+                text-align: center;
+                margin-bottom: 50px;
+                color: #ff64b4;
+                position: relative;
+            }
+
+            .section-title::after {
+                content: '';
+                position: absolute;
+                bottom: -10px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100px;
+                height: 3px;
+                background: linear-gradient(90deg, transparent, #ff64b4, transparent);
+            }
+
+            .section-description {
+                text-align: center;
+                font-size: 18px;
+                color: #a0d4c0;
+                margin-bottom: 60px;
+                line-height: 1.8;
+            }
+
+            .contact-info {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                gap: 40px;
+                margin-top: 50px;
+            }
+
+            .contact-card {
+                background: rgba(255, 100, 180, 0.05);
+                border: 1px solid rgba(255, 100, 180, 0.2);
+                border-radius: 15px;
+                padding: 30px;
+                text-align: center;
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+
+            .contact-card:hover {
+                border-color: #ff64b4;
+                box-shadow: 0 0 30px rgba(255, 100, 180, 0.2);
+                transform: translateY(-5px);
+            }
+
+            .contact-icon {
+                font-size: 50px;
+                margin-bottom: 20px;
+                color: #ff64b4;
+            }
+
+            .contact-title {
+                font-size: 20px;
+                font-weight: bold;
+                margin-bottom: 15px;
+                color: #e0f7e9;
+            }
+
+            .contact-details {
+                color: #a0d4c0;
+                line-height: 1.8;
+            }
+
+            .contact-details a {
+                color: #ff64b4;
+                text-decoration: none;
+                transition: all 0.3s ease;
+            }
+
+            .contact-details a:hover {
+                text-decoration: underline;
+                text-shadow: 0 0 10px rgba(255, 100, 180, 0.5);
+            }
+
+            .contact-btn {
+                display: inline-block;
+                margin-top: 20px;
+                background: rgba(255, 100, 180, 0.2);
+                border: 2px solid #ff64b4;
+                color: #ff64b4;
+                padding: 10px 25px;
+                border-radius: 25px;
+                text-decoration: none;
+                font-weight: bold;
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+
+            .contact-btn:hover {
+                background: rgba(255, 100, 180, 0.3);
+                box-shadow: 0 0 20px rgba(255, 100, 180, 0.4);
+                transform: scale(1.05);
+            }
+
+            .back-home-btn {
+                display: inline-block;
+                position: fixed;
+                bottom: 30px;
+                left: 30px;
+                background: rgba(255, 100, 180, 0.2);
+                border: 2px solid #ff64b4;
+                color: #ff64b4;
+                padding: 12px 25px;
+                border-radius: 25px;
+                text-decoration: none;
+                font-weight: bold;
+                transition: all 0.3s ease;
+                z-index: 100;
+                backdrop-filter: blur(10px);
+            }
+
+            .back-home-btn:hover {
+                background: rgba(255, 100, 180, 0.3);
+                box-shadow: 0 0 20px rgba(255, 100, 180, 0.4);
+                transform: scale(1.05);
+            }
+
+            /* 在线客服弹窗样式 */
+            .chat-modal {
+                display: none;
+                position: fixed;
+                z-index: 2000;
+                left: 0;
+                top: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.7);
+                backdrop-filter: blur(5px);
+            }
+
+            .chat-modal.show {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .chat-container {
+                background: linear-gradient(135deg, #2e0a1a 0%, #4e1b2d 100%);
+                border: 2px solid rgba(255, 100, 180, 0.5);
+                border-radius: 20px;
+                width: 90%;
+                max-width: 500px;
+                max-height: 80vh;
+                display: flex;
+                flex-direction: column;
+                box-shadow: 0 0 50px rgba(255, 100, 180, 0.3);
+            }
+
+            .chat-header {
+                padding: 20px;
+                border-bottom: 1px solid rgba(255, 100, 180, 0.3);
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .chat-title {
+                font-size: 20px;
+                font-weight: bold;
+                color: #ff64b4;
+            }
+
+            .chat-close {
+                background: none;
+                border: none;
+                color: #a0d4c0;
+                font-size: 24px;
+                cursor: pointer;
+                transition: color 0.3s ease;
+            }
+
+            .chat-close:hover {
+                color: #ff64b4;
+            }
+
+            .chat-messages {
+                flex: 1;
+                padding: 20px;
+                overflow-y: auto;
+                min-height: 300px;
+                max-height: 400px;
+            }
+
+            .message {
+                margin-bottom: 15px;
+                padding: 12px 16px;
+                border-radius: 15px;
+                max-width: 80%;
+                animation: fadeIn 0.3s ease;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(10px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .message.bot {
+                background: rgba(255, 100, 180, 0.1);
+                border: 1px solid rgba(255, 100, 180, 0.3);
+                margin-right: auto;
+            }
+
+            .message.user {
+                background: rgba(255, 100, 180, 0.2);
+                border: 1px solid rgba(255, 100, 180, 0.5);
+                margin-left: auto;
+            }
+
+            .message-time {
+                font-size: 11px;
+                color: #6c757d;
+                margin-top: 5px;
+            }
+
+            .chat-input-container {
+                padding: 20px;
+                border-top: 1px solid rgba(255, 100, 180, 0.3);
+                display: flex;
+                gap: 10px;
+            }
+
+            .chat-input {
+                flex: 1;
+                padding: 12px 16px;
+                border: 1px solid rgba(255, 100, 180, 0.3);
+                border-radius: 25px;
+                background: rgba(0, 0, 0, 0.3);
+                color: #e0f7e9;
+                font-size: 14px;
+                outline: none;
+                transition: border-color 0.3s ease;
+            }
+
+            .chat-input:focus {
+                border-color: #ff64b4;
+                box-shadow: 0 0 10px rgba(255, 100, 180, 0.2);
+            }
+
+            .chat-input::placeholder {
+                color: #6c757d;
+            }
+
+            .chat-send-btn {
+                padding: 12px 25px;
+                background: rgba(255, 100, 180, 0.2);
+                border: 2px solid #ff64b4;
+                color: #ff64b4;
+                border-radius: 25px;
+                font-weight: bold;
+                cursor: pointer;
+                transition: all 0.3s ease;
+            }
+
+            .chat-send-btn:hover {
+                background: rgba(255, 100, 180, 0.3);
+                box-shadow: 0 0 15px rgba(255, 100, 180, 0.4);
+            }
+
+            .typing-indicator {
+                display: flex;
+                gap: 5px;
+                padding: 10px;
+            }
+
+            .typing-indicator span {
+                width: 8px;
+                height: 8px;
+                background: #ff64b4;
+                border-radius: 50%;
+                animation: typing 1.4s infinite;
+            }
+
+            .typing-indicator span:nth-child(2) {
+                animation-delay: 0.2s;
+            }
+
+            .typing-indicator span:nth-child(3) {
+                animation-delay: 0.4s;
+            }
+
+            @keyframes typing {
+                0%, 60%, 100% {
+                    transform: translateY(0);
+                    opacity: 0.5;
+                }
+                30% {
+                    transform: translateY(-5px);
+                    opacity: 1;
+                }
+            }
+
+            footer {
+                background: rgba(46, 10, 26, 0.95);
+                border-top: 1px solid rgba(255, 100, 180, 0.3);
+                padding: 30px 0;
+                text-align: center;
+                margin-top: 50px;
+            }
+
+            .footer-content {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 20px;
+            }
+
+            .footer-text {
+                color: #a0d4c0;
+                font-size: 14px;
+            }
+
+            .footer-text a {
+                color: #ff64b4;
+                text-decoration: none;
+            }
+
+            .footer-text a:hover {
+                text-decoration: underline;
+            }
+
+            @media only screen and (max-width : 768px) {
+                .nav-container {
+                    flex-direction: column;
+                    gap: 20px;
+                }
+
+                .nav-links {
+                    flex-wrap: wrap;
+                    justify-content: center;
+                    gap: 15px;
+                }
+
+                .section-title {
+                    font-size: 28px;
+                }
+
+                .contact-info {
+                    grid-template-columns: 1fr;
+                }
+
+                .contact-card {
+                    padding: 25px;
+                }
+
+                .back-home-btn {
+                    bottom: 20px;
+                    left: 20px;
+                    padding: 10px 20px;
+                    font-size: 14px;
+                }
+
+                .chat-container {
+                    width: 95%;
+                    max-height: 90vh;
+                }
+
+                .chat-messages {
+                    min-height: 250px;
+                }
+            }
+
+            @media only screen and (max-width : 480px) {
+                .section-title {
+                    font-size: 24px;
+                }
+
+                .section-description {
+                    font-size: 16px;
+                }
+
+                .nav-links a {
+                    font-size: 14px;
+                    padding: 6px 10px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <nav>
+            <div class="nav-container">
+                <a href="index.html" class="logo">⚡ 系统维护</a>
+                <div class="nav-links">
+                    <a href="index.html">首页</a>
+                    <a href="features.html">维护内容</a>
+                    <a href="team.html">维护团队</a>
+                    <a href="progress.html">维护进度</a>
+                    <a href="contact.html" class="active">联系我们</a>
+                </div>
+            </div>
+        </nav>
+
+        <a href="index.html" class="back-home-btn">← 返回首页</a>
+
+        <section id="contact" class="section">
+            <h2 class="section-title">联系我们</h2>
+            <p class="section-description">
+                如果您有任何问题或紧急事项，请通过以下方式与我们联系：
+            </p>
+            
+            <div class="contact-info">
+                <div class="contact-card" id="email-card">
+                    <div class="contact-icon">📧</div>
+                    <h3 class="contact-title">电子邮箱</h3>
+                    <div class="contact-details">
+                        <p>技术支持：<a href="mailto:support@example.com">support@example.com</a></p>
+                        <p>紧急联系人：<a href="mailto:emergency@example.com">emergency@example.com</a></p>
+                    </div>
+                    <button class="contact-btn" id="email-btn">发送邮件</button>
+                </div>
+
+                <div class="contact-card" id="phone-card">
+                    <div class="contact-icon">📞</div>
+                    <h3 class="contact-title">联系电话</h3>
+                    <div class="contact-details">
+                        <p>技术热线：<a href="tel:400-123-4567">400-123-4567</a></p>
+                        <p>紧急联系：<a href="tel:138-0000-1234">138-0000-1234</a></p>
+                        <p>工作时间：周一至周五 9:00-18:00</p>
+                    </div>
+                    <button class="contact-btn" id="phone-btn">拨打电话</button>
+                </div>
+
+                <div class="contact-card" id="chat-card">
+                    <div class="contact-icon">💬</div>
+                    <h3 class="contact-title">在线客服</h3>
+                    <div class="contact-details">
+                        <p>企业微信：扫描二维码添加</p>
+                        <p>QQ客服：1234567890</p>
+                        <p>我们的客服团队将尽快回复您的咨询</p>
+                    </div>
+                    <button class="contact-btn" id="chat-btn">在线咨询</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 在线客服弹窗 -->
+        <div class="chat-modal" id="chat-modal">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3 class="chat-title">💬 在线客服</h3>
+                    <button class="chat-close" id="chat-close">&times;</button>
+                </div>
+                <div class="chat-messages" id="chat-messages">
+                    <div class="message bot">
+                        <div>您好！欢迎咨询系统维护在线客服。请问有什么可以帮助您的？</div>
+                        <div class="message-time">现在</div>
+                    </div>
+                </div>
+                <div class="chat-input-container">
+                    <input type="text" class="chat-input" id="chat-input" placeholder="请输入您的问题...">
+                    <button class="chat-send-btn" id="chat-send">发送</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <div class="footer-content">
+                <p class="footer-text">
+                    &copy; 2026 系统维护团队 | 我们致力于为您提供更好的服务
+                </p>
+                <p class="footer-text" style="margin-top: 10px;">
+                    如有紧急事项，请通过<a href="mailto:emergency@example.com">emergency@example.com</a>联系我们
+                </p>
+            </div>
+        </footer>
+
+        <script type="text/javascript">
+            // 滚动时导航栏效果
+            window.addEventListener('scroll', function() {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 100) {
+                    nav.style.background = 'rgba(46, 10, 26, 0.98)';
+                    nav.style.boxShadow = '0 4px 30px rgba(255, 100, 180, 0.2)';
+                } else {
+                    nav.style.background = 'rgba(46, 10, 26, 0.95)';
+                    nav.style.boxShadow = '0 4px 20px rgba(255, 100, 180, 0.1)';
+                }
+            });
+
+            // 添加滚动动画效果
+            window.addEventListener('load', function() {
+                const observerOptions = {
+                    threshold: 0.1,
+                    rootMargin: '0px 0px -50px 0px'
+                };
+                
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = '1';
+                            entry.target.style.transform = 'translateY(0)';
+                        }
+                    });
+                }, observerOptions);
+                
+                // 为所有卡片元素添加动画
+                document.querySelectorAll('.contact-card').forEach(card => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                    observer.observe(card);
+                });
+            });
+
+            // 联系功能实现
+            // 1. 发送邮件功能
+            document.getElementById('email-btn').addEventListener('click', function() {
+                const subject = encodeURIComponent('系统维护咨询');
+                const body = encodeURIComponent('您好，我有以下问题需要咨询：\n\n');
+                window.location.href = 'mailto:support@example.com?subject=' + subject + '&body=' + body;
+            });
+
+            // 2. 拨打电话功能
+            document.getElementById('phone-btn').addEventListener('click', function() {
+                window.location.href = 'tel:400-123-4567';
+            });
+
+            // 3. 在线客服功能
+            const chatModal = document.getElementById('chat-modal');
+            const chatBtn = document.getElementById('chat-btn');
+            const chatClose = document.getElementById('chat-close');
+            const chatInput = document.getElementById('chat-input');
+            const chatSend = document.getElementById('chat-send');
+            const chatMessages = document.getElementById('chat-messages');
+
+            // 打开客服弹窗
+            chatBtn.addEventListener('click', function() {
+                chatModal.classList.add('show');
+                chatInput.focus();
+            });
+
+            // 关闭客服弹窗
+            chatClose.addEventListener('click', function() {
+                chatModal.classList.remove('show');
+            });
+
+            // 点击弹窗外部关闭
+            chatModal.addEventListener('click', function(e) {
+                if (e.target === chatModal) {
+                    chatModal.classList.remove('show');
+                }
+            });
+
+            // 客服自动回复消息库
+            const botResponses = [
+                '感谢您的咨询！我们的系统维护预计将在8小时30分钟后完成。',
+                '关于维护进度，您可以查看"维护进度"页面了解最新情况。',
+                '如果您有紧急事项，请拨打紧急联系电话：138-0000-1234',
+                '维护期间给您带来的不便，我们深表歉意！',
+                '您也可以通过发送邮件到 emergency@example.com 联系我们。',
+                '我们的技术团队正在全力推进维护工作，请耐心等待。',
+                '维护完成后，系统性能将得到大幅提升，感谢您的理解！',
+                '请问还有其他问题需要咨询吗？'
+            ];
+
+            // 获取当前时间
+            function getCurrentTime() {
+                const now = new Date();
+                const hours = now.getHours().toString().padStart(2, '0');
+                const minutes = now.getMinutes().toString().padStart(2, '0');
+                return hours + ':' + minutes;
+            }
+
+            // 添加消息到聊天窗口
+            function addMessage(text, isUser = false) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'message ' + (isUser ? 'user' : 'bot');
+                
+                const contentDiv = document.createElement('div');
+                contentDiv.textContent = text;
+                
+                const timeDiv = document.createElement('div');
+                timeDiv.className = 'message-time';
+                timeDiv.textContent = getCurrentTime();
+                
+                messageDiv.appendChild(contentDiv);
+                messageDiv.appendChild(timeDiv);
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // 显示打字效果
+            function showTypingIndicator() {
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'message bot';
+                typingDiv.id = 'typing-indicator';
+                typingDiv.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // 移除打字效果
+            function removeTypingIndicator() {
+                const typing = document.getElementById('typing-indicator');
+                if (typing) {
+                    typing.remove();
+                }
+            }
+
+            // 发送消息
+            function sendMessage() {
+                const message = chatInput.value.trim();
+                if (message === '') return;
+
+                // 添加用户消息
+                addMessage(message, true);
+                chatInput.value = '';
+
+                // 显示打字效果
+                showTypingIndicator();
+
+                // 延迟回复，模拟真实客服
+                setTimeout(function() {
+                    removeTypingIndicator();
+                    
+                    // 随机选择一个回复
+                    const randomIndex = Math.floor(Math.random() * botResponses.length);
+                    const response = botResponses[randomIndex];
+                    
+                    addMessage(response, false);
+                }, 1000 + Math.random() * 1000);
+            }
+
+            // 点击发送按钮
+            chatSend.addEventListener('click', sendMessage);
+
+            // 按回车键发送
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        </script>
+    </body>
+</html>
