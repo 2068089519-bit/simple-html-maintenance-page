@@ -177,12 +177,13 @@
                 overflow: hidden;
                 position: relative;
                 background: linear-gradient(135deg, #1a0a2e, #3a2a5f);
-            }
-
-            .team-avatar img {
-                width: 100%;
-                height: 100%;
-                object-fit: cover;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 48px;
+                font-weight: bold;
+                color: #b464ff;
+                text-shadow: 0 0 20px rgba(180, 100, 255, 0.5);
             }
 
             .team-avatar::before {
@@ -195,11 +196,38 @@
                 border: 2px solid transparent;
                 border-radius: 50%;
                 transition: all 0.3s ease;
+                pointer-events: none;
             }
 
             .team-member:hover .team-avatar::before {
                 border-color: #b464ff;
                 box-shadow: inset 0 0 20px rgba(180, 100, 255, 0.3);
+            }
+
+            .team-avatar .initials {
+                position: relative;
+                z-index: 1;
+            }
+
+            .team-avatar.initials-1::after {
+                content: '张';
+            }
+
+            .team-avatar.initials-2::after {
+                content: '李';
+            }
+
+            .team-avatar.initials-3::after {
+                content: '王';
+            }
+
+            .team-avatar.initials-4::after {
+                content: '陈';
+            }
+
+            .team-avatar::after {
+                position: relative;
+                z-index: 1;
             }
 
             .team-name {
@@ -367,8 +395,7 @@
             
             <div class="team-grid">
                 <div class="team-member">
-                    <div class="team-avatar">
-                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Professional%20Asian%20male%20software%20engineer%20in%20tech%20company%20setting%2C%20modern%20portrait%2C%20clean%20professional%20look%2C%20purple%20tech%20aesthetics&image_size=square_hd" alt="张明">
+                    <div class="team-avatar initials-1">
                     </div>
                     <h3 class="team-name">张明</h3>
                     <p class="team-role">首席技术架构师</p>
@@ -385,8 +412,7 @@
                 </div>
 
                 <div class="team-member">
-                    <div class="team-avatar">
-                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Professional%20Asian%20female%20security%20expert%20in%20tech%20company%2C%20modern%20professional%20portrait%2C%20cybersecurity%20theme%2C%20purple%20tech%20aesthetics&image_size=square_hd" alt="李婷">
+                    <div class="team-avatar initials-2">
                     </div>
                     <h3 class="team-name">李婷</h3>
                     <p class="team-role">高级安全工程师</p>
@@ -403,8 +429,7 @@
                 </div>
 
                 <div class="team-member">
-                    <div class="team-avatar">
-                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Professional%20Asian%20male%20database%20administrator%20in%20tech%20company%2C%20modern%20professional%20portrait%2C%20database%20theme%2C%20purple%20tech%20aesthetics&image_size=square_hd" alt="王浩">
+                    <div class="team-avatar initials-3">
                     </div>
                     <h3 class="team-name">王浩</h3>
                     <p class="team-role">资深数据库专家</p>
@@ -421,8 +446,7 @@
                 </div>
 
                 <div class="team-member">
-                    <div class="team-avatar">
-                        <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Professional%20Asian%20female%20UI%20UX%20designer%20in%20tech%20company%2C%20modern%20professional%20portrait%2C%20design%20theme%2C%20purple%20tech%20aesthetics&image_size=square_hd" alt="陈艺">
+                    <div class="team-avatar initials-4">
                     </div>
                     <h3 class="team-name">陈艺</h3>
                     <p class="team-role">UI/UX设计主管</p>
